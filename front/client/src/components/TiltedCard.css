@@ -1,0 +1,131 @@
+.tilted-card-figure {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.tilted-card-mobile-alert {
+  position: absolute;
+  top: 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .tilted-card-mobile-alert {
+    display: block;
+  }
+  .tilted-card-caption {
+    display: none;
+  }
+}
+
+.tilted-card-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  isolation: isolate;
+}
+
+/* Behind glow (static, only visible on hover via JS opacity) */
+.tilted-card-behind {
+  position: absolute;
+  inset: -24px; /* slight spread outside the card for nicer glow */
+  z-index: 0;
+  pointer-events: none;
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  --behind-glow-color: hsla(210, 100%, 60%, 0.35); /* default cyan-blue glow */
+  --behind-glow-size: 220px;
+  background: radial-gradient(
+    circle at var(--pointer-x) var(--pointer-y),
+    var(--behind-glow-color) 0%,
+    transparent var(--behind-glow-size)
+  );
+  filter: blur(50px) saturate(1.1);
+  opacity: 0; /* controlled by motion in JS */
+  transition: opacity 200ms ease;
+}
+
+/* Holographic layer (toned down, static) */
+.tilted-card-holo {
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: color-burn; /* gentler than color-dodge */
+  will-change: opacity;
+  opacity: 0;
+  --px: 60%;
+  --py: 60%;
+  background:
+    radial-gradient(
+      circle at var(--px) var(--py),
+      rgba(255,255,255,0.45) 0%,
+      rgba(255,255,255,0.15) 22%,
+      rgba(255,255,255,0.05) 46%,
+      transparent 70%
+    ),
+    linear-gradient(
+      0deg,
+      hsl(359 60% 40% / 0.9),
+      hsl(16 60% 45% / 0.9),
+      hsl(33 60% 50% / 0.9),
+      hsl(45 60% 55% / 0.9),
+      hsl(58 60% 60% / 0.9),
+      hsl(96 60% 65% / 0.9),
+      hsl(146 60% 60% / 0.9),
+      hsl(183 60% 55% / 0.9),
+      hsl(225 60% 50% / 0.9),
+      hsl(265 60% 45% / 0.9),
+      hsl(303 60% 40% / 0.9)
+    );
+  background-size: 100% 100%;
+  transition: opacity 200ms ease;
+}
+
+.tilted-card-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  object-fit: cover;
+  border-radius: 15px;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.tilted-card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transform: translateZ(30px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 18px 20px;
+  pointer-events: none;
+}
+
+.tilted-card-overlay p {
+  pointer-events: none;
+}
+
+.tilted-card-caption {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 4px;
+  background-color: #fff;
+  padding: 4px 10px;
+  font-size: 10px;
+  color: #2d2d2d;
+  opacity: 0;
+  z-index: 3;
+}

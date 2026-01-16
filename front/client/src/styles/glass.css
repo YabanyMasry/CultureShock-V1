@@ -1,0 +1,452 @@
+/* Base glass look (adapted) */
+.glass-block {
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+    gap: .6rem;
+    padding: 1rem 1.25rem;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+    transition:
+        box-shadow 500ms ease,
+        background 500ms ease,
+        transform 700ms cubic-bezier(.25, .8, .25, 1),
+        flex-grow 800ms cubic-bezier(.25, .8, .25, 1),
+        max-height 800ms cubic-bezier(.25, .8, .25, 1),
+        opacity 600ms ease;
+    overflow: hidden;
+}
+
+.glass-block strong {
+    letter-spacing: -.01em;
+    font-weight: 600;
+}
+
+.glass-block-desc {
+    margin: 0;
+    opacity: .75;
+    font-size: .8rem;
+    line-height: 1.2;
+    width: 100%;
+}
+
+/* New: glass-input styles (textarea / input) - updated to match .glass-block glass look */
+.glass-input {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.875rem;
+    color: #e5e7eb;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+    outline: none;
+    transition: box-shadow 220ms ease, border-color 200ms ease, background 180ms ease, transform 120ms ease;
+    color-scheme: dark;
+    resize: vertical;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+/* placeholder tone tuned for glass */
+.glass-input::placeholder {
+    color: rgba(232, 232, 232, 0.55);
+}
+
+/* focus emphasises the glass with a soft glow */
+.glass-input:focus {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow:
+        0 12px 36px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transform: translateY(-1px);
+}
+
+/* Make the input/textarea occupy the whole "Area B" block and visually match the block */
+.glass-input.full-area {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    flex: 1;
+    margin: 0;
+    padding: 1rem;
+    resize: none;
+    /* prevents manual resize so it stays as the area */
+    border-radius: 1rem;
+    /* match .glass-block */
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    overflow: auto;
+}
+
+/* Hover effect (only when not flagged as no-hover) */
+.glass-block:not(.no-hover):hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06));
+    box-shadow: 0 10px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+/* Optional: disable hover visuals */
+.glass-block.no-hover,
+.glass-block--static {
+    /* no changes needed; use base look */
+}
+
+/* Ensure no visual change on hover when disabled */
+.glass-block.no-hover:hover,
+.glass-block--static:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transform: none;
+}
+
+/* Interactive block (D) */
+.glass-block--interactive {
+    cursor: pointer;
+    flex: 1;
+}
+
+
+
+/* Collapsible block (E) */
+.glass-block--collapsible {
+    overflow: hidden;
+    transition:
+        max-height 500ms ease,
+        opacity 400ms ease,
+        padding 400ms ease,
+        margin 400ms ease,
+        border-color 400ms ease;
+    max-height: 1000px; /* large enough to cover content height */
+}
+
+.glass-block--collapsible.collapsed {
+    max-height: 0;
+    opacity: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    border-color: rgba(255,255,255,0.06);
+    pointer-events: none;
+}
+
+/* Right panel swap container (no absolute stacking) */
+.swap-panel {
+  overflow: visible; /* was hidden; allow voting item glow */
+}
+
+/* Ensure the collapsible voting panel and its list items don’t clip pseudo-elements */
+.glass-block--collapsible {
+  overflow: visible; /* allow inner effects like ::before */
+}
+
+.player-list .player-item {
+  overflow: visible; /* prevent border-radius from clipping glow */
+}
+
+/* If you want Activity to keep hidden overflow, scope it back */
+.swap-panel .glass-block--collapsible.collapsed {
+  overflow: hidden; /* collapsed (Activity visible) can hide overflow */
+}
+
+/* Reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+    .glass-block {
+        transition: none;
+    }
+}
+
+/* Players list (Area A) */
+.player-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+/* Each player "card" stays compact and doesn't stretch to full width */
+.player-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 25px;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  flex: 0 1 auto;
+  border-radius: 50px;
+  background: transparent; /* preserve parent's glass look; remove if you want per-item glass */
+}
+
+/* If .player-item also carries .glass-block, override the column defaults */
+.player-item.glass-block {
+  width: auto;
+  flex: 0 0 auto;
+  align-items: center;
+  flex-direction: row !important;
+  padding: 10px 12px;
+}
+
+/* avatar / initials */
+.player-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg,#2a2e33,#1b1d20);
+    border: 1px solid rgba(255,255,255,0.06);
+    color: #e6e6e6;
+    font-weight: 700;
+    font-size: 14px;
+    flex: 0 0 44px;
+}
+
+/* player name, takes available space */
+.player-name {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    padding-left: 4px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* circular readiness indicator */
+.player-status {
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    flex: 0 0 auto;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+    background: rgba(255,255,255,0.06);
+}
+
+/* ready vs not-ready visuals */
+.player-status.ready {
+    background: linear-gradient(90deg,#12b76a,#059669);
+    box-shadow: 0 4px 10px rgba(16,185,129,0.18);
+}
+
+.player-status.not-ready {
+    background: rgba(255,255,255,0.06);
+}
+
+/* Activity feed and answers list styles */
+.activity-feed, .answers-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  font-size: .85rem;
+}
+
+.activity-item, .answer-item {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.activity-item.join { border-left: 4px solid #3b82f6; }
+.activity-item.answer { border-left: 4px solid #10b981; }
+.activity-item.vote { border-left: 4px solid #f59e0b; }
+
+.activity-label {
+  font-weight: 600;
+  opacity: .75;
+  margin-right: 4px;
+}
+
+.answer-player {
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+.answer-text {
+  opacity: .8;
+}
+
+.answer-meta {
+  font-size: .7rem;
+  opacity: .6;
+}
+
+.lobby-block {
+    transition: opacity .5s ease, transform .5s ease;
+}
+
+.lobby-block.fade-out {
+    opacity: 0;
+    transform: scale(.96) translateY(-14px);
+    pointer-events: none;
+}
+
+.inprogress-phase {
+    animation: fadeScaleIn .55s cubic-bezier(.25,.8,.25,1) forwards;
+    opacity: 0; /* start hidden until animation applies */
+}
+
+.answers-phase {
+    animation: fadeScaleIn .45s cubic-bezier(.25,.8,.25,1) forwards;
+    opacity: 0;
+}
+
+.answers-phase.fade-out {
+    opacity: 0;
+    transform: scale(.96) translateY(-12px);
+    transition: opacity .45s ease, transform .45s ease;
+    pointer-events: none;
+}
+
+.results-phase {
+    animation: fadeScaleIn .55s cubic-bezier(.25,.8,.25,1) forwards;
+    opacity: 0;
+}
+
+/* Make answers selectable with subtle affordances */
+.answer-item.selectable {
+  cursor: pointer;
+  transition: background 180ms ease, transform 120ms ease, border-color 180ms ease;
+}
+
+.answer-item.selectable:hover {
+  background: rgba(255,255,255,0.06);
+}
+
+.answer-item.selected {
+  background: rgba(255,255,255,0.07);
+  border-left: 4px solid #8a5cff;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+@keyframes fadeScaleIn {
+    0% { opacity: 0; transform: scale(.94) translateY(18px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Hide scrollbars while keeping scroll functionality */
+.activity-feed::-webkit-scrollbar,
+.answers-list::-webkit-scrollbar {
+  display: none;
+}
+.activity-feed,
+.answers-list {
+  scrollbar-width: none; /* Firefox */
+}
+
+/* OPTIONAL: to fully disable scrolling interaction (comment out if not desired) */
+/*
+.activity-feed,
+.answers-list {
+  overflow: hidden;
+}
+*/
+
+/* Portrait: show relevant panel per phase */
+@media (orientation: portrait) {
+  .page-grid {
+    display: grid;
+    grid-template-columns: 1fr !important;
+    gap: 6px;
+    width: 100%;
+    height: 100%;
+    align-items: stretch;
+  }
+
+  .side-panel,
+  .middle-panel {
+    display: none !important;
+  }
+
+  /* Center card/content in middle panel when visible in portrait */
+  .page-grid .middle-panel {
+    justify-content: center !important;
+    align-items: center !important;
+    overflow: hidden !important;
+    padding: 12px !important;
+  }
+
+  /* Ensure card wrapper doesn't overflow */
+  .inprogress-phase,
+  .answers-phase {
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  .page-grid[data-phase="playing"] .middle-panel {
+    display: flex !important;
+  }
+
+  .page-grid[data-phase="voting"] .side-panel:last-child {
+    display: flex !important;
+  }
+
+  .page-grid[data-phase="results"] .middle-panel {
+    display: flex !important;
+  }
+}
+
+/* Landscape: keep three columns */
+@media (orientation: landscape) {
+  .page-grid {
+    grid-template-columns: 1fr 1.2fr 1fr;
+  }
+}
+
+/* Holographic style for leading players (used in left list and voting) */
+.player-item.player-leader {
+  background: linear-gradient(135deg, rgba(138,92,255,0.35) 0%, rgba(0,255,209,0.32) 45%, rgba(255,255,255,0.18) 100%);
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.15) inset, 0 8px 24px -10px rgba(0,0,0,0.55), 0 0 32px -4px rgba(0,255,209,0.25);
+  backdrop-filter: blur(6px) saturate(160%);
+  position: relative;
+  overflow: hidden;
+  animation: leaderPulse 4s linear infinite;
+}
+
+.player-item.player-leader::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.25), transparent 60%);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.player-item.player-leader:hover {
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.2) inset, 0 12px 28px -12px rgba(0,0,0,0.6), 0 0 36px -4px rgba(0,255,209,0.32);
+  transform: translateY(-1px);
+}
+
+/* Subtle pulse shimmer */
+@keyframes leaderPulse {
+  0% { filter: drop-shadow(0 0 0 rgba(0,255,209,0.0)); }
+  50% { filter: drop-shadow(0 0 6px rgba(0,255,209,0.25)); }
+  100% { filter: drop-shadow(0 0 0 rgba(0,255,209,0.0)); }
+}

@@ -1,0 +1,75 @@
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Example: use Figtree for headings or specific elements */
+h1, h2, h3 {
+  font-family: 'Figtree', sans-serif;
+}
+
+.glass-button {
+  background-color: rgba(105, 105, 105, 0.25);
+  border-radius: 50px;
+  border: 0.0001px solid #c1c0c055;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: #fff;
+  font-family: 'Figtree', sans-serif; /* Use Figtree for buttons */
+  padding: 10px 20px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: background 0.3s, transform 180ms ease, box-shadow 180ms ease;
+  font-weight: 700;
+}
+
+.glass-button:hover {
+  /* subtle purple tint while keeping the glass feel, no movement */
+  background-color: rgba(129, 87, 255, 0.22); /* purple tint */
+  border-color: rgba(129, 87, 255, 0.25);
+  box-shadow: 0 12px 36px rgba(88, 57, 204, 0.18);
+  transform: none;
+}
+
+/* small responsive tweak */
+@media (max-width: 520px) {
+  .glass-button { padding: 10px 14px; font-size: 14px; }
+}
